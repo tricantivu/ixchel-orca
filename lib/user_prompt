@@ -1,0 +1,40 @@
+# vi: ts=4 sw=4 ft=bash et
+
+# shellcheck shell=bash
+
+prompt_user_confirmation() {
+
+    if [[ "$#" -ne 1 ]]; then
+        return 2
+    fi
+
+    prompt_question="$1"
+
+    read -r -p "${prompt_question} [S(í)/N(o)] " prompt_reply
+
+    echo "${prompt_reply}"
+}
+
+is_prompt_reply_affirmative() {
+
+    if [[ "$#" -eq 0 ]]; then
+        return 2
+    fi
+
+    prompt_reply="$1"
+
+    shopt -s nocasematch
+
+    case "${prompt_reply}" in
+        (S[ií] | "S")
+            is_negative=0
+        ;;
+        ("No" | "N" | *)
+            is_negative=1
+        ;;
+    esac
+
+    shopt -u nocasematch
+
+    return "${is_negative}"
+}

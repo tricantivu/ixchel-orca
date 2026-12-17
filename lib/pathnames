@@ -1,0 +1,16 @@
+# vi: ts=4 sw=4 ft=bash et
+
+# shellcheck shell=bash
+
+extract_file_extension() {
+
+    if [[ "$#" -ne 1 ]]; then
+        return 2
+    fi
+
+    input_file_path="$1"
+
+    file_extension="${input_file_path##*.}"
+
+    echo "${file_extension}"
+}

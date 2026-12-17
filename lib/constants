@@ -1,0 +1,19 @@
+# vi: ts=4 sw=4 ft=bash et
+
+# shellcheck shell=bash
+
+if ! [[ -v DEBUG_CODE_FILE_PATH ]]; then
+    readonly DEBUG_CODE_FILE_PATH="DEBUG-CODE.template"
+fi
+
+if ! [[ -v SLRM_FILE_EXTENSION ]]; then
+    readonly SLRM_FILE_SHEBANG="#!/bin/bash"
+fi
+
+if ! [[ -v SLRM_FILE_EXTENSION ]]; then
+    readonly SLRM_FILE_EXTENSION="slrm"
+fi
+
+if ! [[ -v SBATCH_DIRECTIVE_REGEX ]]; then
+    readonly SBATCH_DIRECTIVE_REGEX="^#SBATCH[[:blank:]]+--[[:lower:]]+(-[[:lower:]]+)(=[^[:blank:]]+)?$"
+fi

@@ -1,0 +1,21 @@
+root = True
+
+[**]
+end_of_line = LF
+charset = UTF-8
+trim_trailing_whitespace = True
+
+[src/*]
+indent_style = Space
+indent_size = 4
+tab_width = 4
+
+[lib/*]
+indent_style = Space
+indent_size = 4
+tab_width = 4
+
+[tests/*.bats]
+indent_style = Space
+indent_size = 4
+tab_width = 4

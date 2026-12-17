@@ -1,0 +1,118 @@
+# vi: ts=4 sw=4 ft=bash et
+
+# shellcheck shell=bash
+
+source lib/pretty_print
+source lib/constants
+
+looks_like_slrm_file() {
+
+    if [[ "$#" -eq 0 ]]; then
+        return 2
+    fi
+
+    input_file_path="$1"
+
+    if ! [[ -s "${input_file_path}" ]]; then
+        return 1
+    fi
+
+    if ! read -r input_file_first_line < "${input_file_path}"; then
+        show_script_error "${input_file_path}: No se pudo leer el archivo, asegúrese de que tenga los permisos adecuados e intente de nuevo."
+        return 1
+    fi
+
+    if [[ "${input_file_first_line}" != "${SLRM_FILE_SHEBANG}" ]]; then
+        show_script_error "${input_file_path}: El archivo no tenía el 'shebang' '${SLRM_FILE_SHEBANG}', añadalo e intente de nuevo."
+        return 1
+    fi
+
+    non_blank_lines=0
+
+    if ! non_blank_lines="$(grep -Exvc -- "[[:blank:]]+" "${input_file_path}")"; then
+        show_script_error "${input_file_path}: No se pudo contar el número de líneas no vacías en el archivo, asegúrese de que tenga los permisos y el formato adecuado e intente de nuevo."
+        return 1
+    fi
+
+    if ! [[ "${non_blank_lines}" -ge 3 ]]; then
+        show_script_error "${input_file_path}: El archivo no tenía al menos tres líneas no vacías, modifíquelo e intente de nuevo."
+        return 1
+    fi
+
+    if ! grep -Ewq -- "${SBATCH_DIRECTIVE_REGEX}" "${input_file_path}"; then
+        show_script_error "${input_file_path}: No se encontraron directivas de 'sbatch' en el archivo, modifíquelo e intente de nuevo."
+        return 1
+    fi
+
+    return 0
+}
+
+get_last_sbatch_directive_line_number() {
+
+    if [[ "$#" -eq 0 ]]; then
+        return 2
+    fi
+
+    input_file="$1"
+
+    sbatch_directives="$(grep -Ewc -- "${SBATCH_DIRECTIVE_REGEX}" "${input_file}")"
+
+    if (( sbatch_directives == 0 )); then
+        show_script_error "No se encontraron directivas de sbatch en el archivo '${input_file}'."
+        return 1
+    fi
+
+    line_number="$(grep -n "^#SBATCH" -- "${input_file}" | tail -1 | cut -d ":" -f 1)"
+
+    echo "${line_number}"
+}
+
+check_input_files() {
+
+    if [[ "$#" -eq 0 ]]; then
+        return 2
+    fi
+
+    input_files=("$@")
+
+    for input_file in "${input_files[@]}"; do
+        if ! looks_like_slrm_file "${input_file}"; then
+            return 1
+        fi
+    done
+
+    return 0
+}
+
+add_debug_code_to_input_file() {
+
+    if [[ "$#" -ne 1 ]]; then
+        return 2
+    fi
+
+    input_file="$1"
+
+    sed -i "${last_sbatch_directive_line_number}r /dev/stdin" "${input_file}" < "${DEBUG_CODE_FILE_PATH}" &> /dev/null
+}
+
+process_input_files() {
+
+    if [[ "$#" -eq 0 ]]; then
+        return 2
+    fi
+
+    input_files=("$@")
+
+    for input_file in "${input_files[@]}"; do
+        if ! last_sbatch_directive_line_number="$(get_last_sbatch_directive_line_number "${input_file}")"; then
+            show_script_error "Se va omitir el procesamiento del archivo '${input_file}'"
+            continue
+        fi
+
+        if add_debug_code_to_input_file "${input_file}"; then
+            show_script_message "Se ha añadido el ćodigo de depuración en el archivo '${input_file}' con éxito."
+        else
+            show_script_error "No se logró modificar el archivo '${input_file}', asegúrese de que tenga el formato y los permisos adecuados."
+        fi
+    done
+}

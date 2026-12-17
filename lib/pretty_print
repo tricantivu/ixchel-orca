@@ -1,0 +1,41 @@
+# vi: ts=4 sw=4 ft=bash et
+
+# shellcheck shell=bash
+
+show_script_error() {
+
+    script_name="$(basename "$0")"
+
+    printf "[ERROR]: %s: %b\n" "${script_name}" "$*" >&2
+}
+
+show_script_message() {
+
+    script_name="$(basename "$0")"
+
+    printf "[INFO]: %s: %b\n" "${script_name}" "$*"
+}
+
+show_input_file_list() {
+
+    if [[ "$#" -eq 0 ]]; then
+        return 2
+    fi
+
+    input_files=("$@")
+
+    printf "%s:\n\n" "Archivos a modificar"
+
+    file_count=1
+
+    for input_file in "${input_files[@]}"; do
+        printf "\t%d. %s\n" "${file_count}" "${input_file}"
+
+        if (( file_count == "${#input_files[@]}" )); then
+            printf "\n"
+            break
+        fi
+
+        (( file_count++ ))
+    done
+}

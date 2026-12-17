@@ -1,0 +1,20 @@
+#SBATCH --export=NONE
+
+readonly SCRIPT_EXECUTION_TIMESTAMP="$(date "+%Y-%m-%dT%H:%M:%S")"
+
+readonly SLRM_XTRACE_LOG="${SLURM_SUBMIT_DIR}/xtrace_${SCRIPT_EXECUTION_TIMESTAMP}_${SLURM_JOB_ID}.log"
+readonly SLRM_ENVIRON_FILE="${SLURM_SUBMIT_DIR}/environ_${SCRIPT_EXECUTION_TIMESTAMP}_${SLURM_JOB_ID}"
+
+touch "${SLRM_XTRACE_LOG}"
+printf "%s\n\n" "Salida de depuración del código en el archivo SLRM:" >> "${SLRM_XTRACE_LOG}"
+
+exec {trace_fd}>> "${SLRM_XTRACE_LOG}"
+
+BASH_XTRACEFD="${trace_fd}"
+
+printf "%s\n\n" "Variables de entorno en el nodo de cálculo:" >> "${SLRM_ENVIRON_FILE}"
+
+env >> "${SLRM_ENVIRON_FILE}"
+
+set -x
+
