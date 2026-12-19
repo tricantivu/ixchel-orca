@@ -27,7 +27,7 @@ source lib/pretty_print
 source lib/slurm_parsing
 source lib/user_prompt
 
-# shellcheck ignore=SC2155
+# shellcheck disable=SC2155
 readonly SCRIPT_NAME="$(basename "$0")"
 
 usage() {
