@@ -1,5 +1,7 @@
 # Proyecto Ixchel-ORCA
 
+[![CI](https://github.com/tricantivu/ixchel-orca/actions/workflows/ci.yml/badge.svg)](https://github.com/tricantivu/ixchel-orca/actions/workflows/ci.yml)
+
 ## ¿Qué es esto
 
 Un repositorio para alojar los scripts y programas desarrollados para el
