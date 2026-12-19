@@ -4,7 +4,7 @@
 
 [![Dependabot Updates](https://github.com/tricantivu/ixchel-orca/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/tricantivu/ixchel-orca/actions/workflows/dependabot/dependabot-updates)
 
-## ¿Qué es esto
+## ¿Qué es esto?
 
 Un repositorio para alojar los scripts y programas desarrollados para el
 proyecto *Desarrollo de código para la gestión eficiente de recursos de cómputo
