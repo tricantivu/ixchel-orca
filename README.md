@@ -33,8 +33,8 @@ las cuales puede ejecutar con [BATS](https://bats-core.readthedocs.io/en/stable)
 bats tests/
 ```
 
-Adicionalmente, se usa [ShellCheck] para checar el código dentro de los
-scripts.
+Adicionalmente, se usa [ShellCheck](https://www.shellcheck.net) para checar el
+código dentro de los scripts.
 
 ```shell
 shellcheck -x src/main.sh lib/*
