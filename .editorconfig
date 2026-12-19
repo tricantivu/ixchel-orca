@@ -5,6 +5,11 @@ end_of_line = LF
 charset = UTF-8
 trim_trailing_whitespace = True
 
+[.github/workflows/*.yml]
+indent_style = Space
+indent_size = 4
+tab_width = 4
+
 [src/*]
 indent_style = Space
 indent_size = 4
