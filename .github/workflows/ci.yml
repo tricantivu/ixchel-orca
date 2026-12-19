@@ -1,0 +1,20 @@
+name: CI
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Ejecuta ShellCheck
+        run: shellcheck -x src/* lib/*
+
+      - name: Configura BATS
+        uses: bats-core/bats-action@4.0.0
+
+      - name: Ejecuta las pruebas de unidad
+        shell: bash
+        env:
+          TERM: xterm
+        run: bats -Tp tests
