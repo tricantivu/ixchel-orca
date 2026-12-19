@@ -5,13 +5,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Ejecuta ShellCheck
         run: shellcheck -x src/* lib/*
 
       - name: Configura BATS
-        uses: bats-core/bats-action@4.0.0
+        uses: bats-core/bats-action@4.1.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
