@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/tricantivu/ixchel-orca/actions/workflows/ci.yml/badge.svg)](https://github.com/tricantivu/ixchel-orca/actions/workflows/ci.yml)
 
+[![Dependabot Updates](https://github.com/tricantivu/ixchel-orca/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/tricantivu/ixchel-orca/actions/workflows/dependabot/dependabot-updates)
+
 ## ¿Qué es esto
 
 Un repositorio para alojar los scripts y programas desarrollados para el
