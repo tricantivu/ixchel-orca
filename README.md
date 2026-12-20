@@ -12,7 +12,7 @@ de alto rendimiento en cálculos de química cuántica* de PECI Otoño 2026.
 
 ## ¿Cómo se usa?
 
-1. Instale [Git](https://git-scm.com/install) y [Bash](https://www.gnu.org/software/bash).
+1. Instale la última versión de [Git](https://git-scm.com/install) y [Bash](https://www.gnu.org/software/bash) versión 5 o superior.
 2. Clone el repositorio.
 3. Ejecute el archivo de punto de entrada del programa o script que desee.
 
