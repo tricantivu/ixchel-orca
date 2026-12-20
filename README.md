@@ -13,6 +13,27 @@ de alto rendimiento en cálculos de química cuántica* de PECI Otoño 2026.
 ## ¿Cómo se usa?
 
 1. Instale la última versión de [Git](https://git-scm.com/install) y [Bash](https://www.gnu.org/software/bash) versión 5 o superior.
+
+  > [!TIP]
+  > Para consultar las versiones disponibles en los repositorios de otras
+  > distribuciones, le recomiendo el sitio web [Repology](https://repology.org).
+  >
+  > - Enlaces de Repology:
+  >   - [Bash](https://repology.org/project/bash/versions).
+  >   - [Git](https://repology.org/project/git/versions).
+
+  - En Fedora Linux (con DNF5):
+
+  ```shell
+  dnf install git 'bash >= 5'
+  ```
+
+  - En Debian:
+
+  ```shell
+  apt install git && apt satisfy 'bash (>= 5)'
+  ```
+
 2. Clone el repositorio.
 
   ```shell
