@@ -3,7 +3,7 @@
 # shellcheck shell=bash
 
 if ! [[ -v DEBUG_CODE_FILE_PATH ]]; then
-    readonly DEBUG_CODE_FILE_PATH="DEBUG-CODE.template"
+    readonly DEBUG_CODE_FILE_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../DEBUG-CODE.template"
 fi
 
 if ! [[ -v SLRM_FILE_EXTENSION ]]; then

@@ -4,7 +4,12 @@
 
 bats_require_minimum_version 1.5.0
 
-source lib/pretty_print
+setup() {
+
+    SHARED_CODE_DIR="${BATS_TEST_DIRNAME}/../lib"
+
+    source "${SHARED_CODE_DIR}/pretty_print"
+}
 
 @test "Prueba la escritura de mensajes de error" {
 

@@ -2,7 +2,12 @@
 #
 # shellcheck shell=bash
 
-source lib/user_prompt
+setup() {
+
+    SHARED_CODE_DIR="${BATS_TEST_DIRNAME}/../lib"
+
+    source "${SHARED_CODE_DIR}/user_prompt"
+}
 
 @test "Prueba la validación de una respuesta afirmativa (con mayúsculas y sin acentos) a una entrada de confirmación" {
 

@@ -2,8 +2,8 @@
 
 # shellcheck shell=bash
 
-source lib/pretty_print
-source lib/constants
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/pretty_print"
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/constants"
 
 looks_like_slrm_file() {
 

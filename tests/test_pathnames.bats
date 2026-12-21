@@ -2,7 +2,12 @@
 #
 # shellcheck shell=bash
 
-source lib/pathnames
+setup() {
+
+    SHARED_CODE_DIR="${BATS_TEST_DIRNAME}/../lib"
+
+    source "${SHARED_CODE_DIR}/pathnames"
+}
 
 @test "Prueba la extracción de la extensión de un archivo a partir de una ruta no vacía" {
 
