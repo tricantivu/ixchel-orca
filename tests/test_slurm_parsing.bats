@@ -1,3 +1,7 @@
+# vi: ts=4 sw=4 ft=bash et
+
+# shellcheck shell=bash
+
 source lib/slurm_parsing
 
 readonly VALID_SLRM_FILE_PATH="tests/dummy_files/stage100001_orca.slrm"
