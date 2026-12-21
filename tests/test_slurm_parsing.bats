@@ -6,9 +6,11 @@ setup() {
 
     SHARED_CODE_DIR="${BATS_TEST_DIRNAME}/../lib"
 
+    # shellcheck disable=SC1091
     source "${SHARED_CODE_DIR}/slurm_parsing"
 }
 
+# shellcheck disable=SC2155
 readonly VALID_SLRM_FILE_PATH="$(cd "${BATS_TEST_DIRNAME}" && pwd)/dummy_files/stage100001_orca.slrm"
 
 @test "Prueba la detección de un archivo SLRM sin permiso de lectura" {

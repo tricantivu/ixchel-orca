@@ -3,6 +3,7 @@
 # shellcheck shell=bash
 
 if ! [[ -v DEBUG_CODE_FILE_PATH ]]; then
+    # shellcheck disable=SC2155
     readonly DEBUG_CODE_FILE_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../DEBUG-CODE.template"
 fi
 

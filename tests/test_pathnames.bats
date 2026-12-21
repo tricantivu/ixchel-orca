@@ -6,6 +6,7 @@ setup() {
 
     SHARED_CODE_DIR="${BATS_TEST_DIRNAME}/../lib"
 
+    # shellcheck disable=SC1091
     source "${SHARED_CODE_DIR}/pathnames"
 }
 
