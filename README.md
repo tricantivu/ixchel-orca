@@ -56,9 +56,6 @@ de alto rendimiento en cálculos de química cuántica* de PECI Otoño 2026.
 El repositorio incluye pruebas de unidad en el directorio [`tests`](tests/),
 las cuales puede ejecutar con [BATS](https://bats-core.readthedocs.io/en/stable).
 
-> [!IMPORTANT]
-> Asegúrese de ejecutar las pruebas desde el directorio raíz del repositorio.
-
 ```shell
 bats tests/
 ```
